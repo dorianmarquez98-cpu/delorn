@@ -135,6 +135,7 @@ p{margin:0 0 1em;max-width:64ch}
 .flow li::before{counter-increment:f;content:counter(f,upper-roman);font:500 18px "Cormorant Garamond",serif;color:var(--gold2)}
 .step-intro{color:var(--mut);margin-bottom:18px}
 .nextrow{display:flex;justify-content:space-between;gap:12px;margin-top:28px;flex-wrap:wrap}
+#nextBtn{margin-left:auto}
 label{display:block;font-size:14px;color:var(--mut);margin-bottom:6px}
 input,textarea,select{width:100%;min-height:48px;padding:12px 14px;background:var(--bg2);border:1px solid var(--line);color:var(--ink);font:300 16px Jost,sans-serif;border-radius:2px}
 input:focus,textarea:focus,select:focus{border-color:var(--gold);outline:none}
@@ -171,16 +172,51 @@ footer p{margin:0;font-size:13px;color:var(--mut)}
 .h-spec{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px;margin-bottom:40px}
 .h-spec .cap{grid-column:1/-1}
 }
+#menuBtn{display:none}
 @media (max-width:860px){
-.top{position:static;flex-wrap:wrap;gap:6px 16px}
+.top{height:60px;gap:12px;padding-block:0}
+.logo{font-size:24px}
 .top .btn{display:none}
-#nav{margin-left:0;width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
-#nav a{flex:none}
-.conf{grid-template-columns:minmax(0,1fr);padding-top:0}
-.stage{top:0;height:46svh;min-height:300px;z-index:10;margin-inline:calc(-1*max(4vw,16px));border-inline:0}
-.devis,.split,.coll{grid-template-columns:minmax(0,1fr)}
+#menuBtn{display:inline-flex;align-items:center;gap:10px;margin-left:auto;min-height:44px;padding:0 4px 0 12px;background:none;border:0;color:var(--ink);font:400 15px Jost,sans-serif;cursor:pointer}
+#menuBtn i{position:relative;display:block;width:22px;height:1.5px;background:currentColor;transition:background .2s}
+#menuBtn i::before,#menuBtn i::after{content:"";position:absolute;left:0;width:22px;height:1.5px;background:currentColor;transition:transform .25s}
+#menuBtn i::before{top:-7px}
+#menuBtn i::after{top:7px}
+.top.open #menuBtn i{background:transparent}
+.top.open #menuBtn i::before{transform:translateY(7px) rotate(45deg)}
+.top.open #menuBtn i::after{transform:translateY(-7px) rotate(-45deg)}
+#nav{display:none;position:fixed;inset:60px 0 0;margin:0;flex-direction:column;flex-wrap:nowrap;gap:0;padding:12px max(5vw,16px) calc(24px + env(safe-area-inset-bottom,0px));background:var(--bg);overflow-y:auto}
+.top.open #nav{display:flex}
+#nav a{padding:18px 0;font:500 30px "Cormorant Garamond",serif;color:var(--ink);border-bottom:1px solid var(--line)}
+#nav a[aria-current]{color:var(--gold2);border-color:var(--line)}
+#nav .navcta{display:flex;margin-top:28px;border:0;font:500 16px Jost,sans-serif;color:#16120b;padding:14px}
+.conf{grid-template-columns:minmax(0,1fr);padding:0 max(4vw,16px) 0}
+.stage{top:60px;height:38svh;min-height:260px;max-height:420px;z-index:10;margin-inline:calc(-1*max(4vw,16px));border-inline:0;border-top:0}
+.st-bar{position:absolute;right:10px;bottom:10px;padding:0;border:0}
+.seg{background:color-mix(in srgb,var(--bg) 80%,transparent)}
 .cap-line{display:none}
-.st-bar{justify-content:center;padding:8px}
+.panel{padding-top:18px}
+.panel h1{font-size:30px}
+.panel>p.mut{display:none}
+.chips,.tabs,.pal{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1*max(4vw,16px));padding-inline:max(4vw,16px)}
+.chips::-webkit-scrollbar,.tabs::-webkit-scrollbar,.pal::-webkit-scrollbar,.opts::-webkit-scrollbar{display:none}
+.chip{flex:none}
+.pal{padding-block:5px}
+.sw{flex:none}
+.tabs{margin-top:16px;margin-bottom:16px;padding-inline:max(4vw,16px)}
+.tabs button{flex:none;padding-inline:12px}
+.step-intro{font-size:15px;margin-bottom:14px}
+.opts{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:calc(-1*max(4vw,16px));padding:2px max(4vw,16px) 4px;scroll-padding-inline:max(4vw,16px)}
+.opt{flex:0 0 134px;flex-direction:column;justify-content:flex-start;text-align:center;gap:8px;padding:12px 8px;min-height:0;scroll-snap-align:start}
+.opt span{display:none}
+.opt b{font-size:14.5px;line-height:1.25}
+.opt svg{width:52px;height:52px}
+.opt svg.mini{width:84px;height:84px;margin:-6px 0}
+.ctl{margin-bottom:18px}
+.nextrow{position:sticky;bottom:0;z-index:9;margin:20px calc(-1*max(4vw,16px)) 0;padding:12px max(4vw,16px) calc(12px + env(safe-area-inset-bottom,0px));background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-top:1px solid var(--line);flex-wrap:nowrap}
+.nextrow .btn{flex:1;padding-inline:12px}
+#prevBtn{flex:0 0 auto}
+.devis,.split,.coll{grid-template-columns:minmax(0,1fr)}
 .coll:nth-child(even) .fig{order:0}
 .route{grid-template-columns:minmax(0,1fr);gap:18px}
 .route::before{left:22px;right:auto;top:10px;bottom:10px;width:1px;height:auto}
@@ -188,8 +224,25 @@ footer p{margin:0;font-size:13px;color:var(--mut)}
 .route i{grid-row:span 2;margin:0}
 }
 @media (max-width:600px){
-.hero{grid-template-columns:minmax(0,1fr);padding-top:28px}
-.h-pic{height:62svh;min-height:380px;order:2}
+.band{padding-block:44px}
+.hero{padding-top:28px;gap:8px}
+.mega{font-size:64px}
+.lead{font-size:17px}
+.ctas{margin-top:20px}
+.ctas .btn{flex:1 1 100%}
+.mini .fig{height:280px}
+.split .fig{height:360px}
+.coll .fig{height:380px}
+.coll{padding-block:24px 36px}
+.coll .btn,.ok .btn{width:100%}
+.duo{height:240px}
+.recap div{grid-template-columns:6.2em minmax(0,1fr) auto;gap:8px;font-size:15px}
+h2{font-size:30px}
+.eng div{padding:22px}
+.faq summary{min-height:52px;align-items:center}
+footer{padding-bottom:calc(40px + env(safe-area-inset-bottom,0px))}
+.hero{grid-template-columns:minmax(0,1fr)}
+.h-pic{height:56svh;min-height:340px;max-height:520px;order:2;margin-inline:calc(-1*max(5vw,16px))}
 .h-txt{order:1}
 .h-spec{order:3;grid-template-columns:minmax(0,1fr)}
 .cols,.mini,.eng{grid-template-columns:minmax(0,1fr)}
@@ -206,9 +259,10 @@ footer{grid-template-columns:minmax(0,1fr)}
 <header class="top">
 <a href="#accueil" class="logo" aria-label="Delorn, accueil">DELORN</a>
 <nav id="nav" aria-label="Navigation principale">
-<a href="#accueil">Accueil</a><a href="#maison">La maison</a><a href="#collections">Collections</a><a href="#configurateur">Configurateur</a><a href="#contact">Contact</a>
+<a href="#accueil">Accueil</a><a href="#maison">La maison</a><a href="#collections">Collections</a><a href="#configurateur">Configurateur</a><a href="#contact">Contact</a><a class="btn navcta" href="#configurateur">Composer ma montre</a>
 </nav>
 <a class="btn sm" href="#configurateur">Composer ma montre</a>
+<button type="button" id="menuBtn" aria-expanded="false" aria-controls="nav">Menu <i aria-hidden="true"></i></button>
 </header>
 
 <main>
@@ -707,11 +761,13 @@ else if(t==='opts'){const cur=k==='gravure'?cfg.gravure.s:cfg[k];
 h+=`<div class="ctl"><p class="lab">${lab}</p><div class="opts" role="radiogroup" aria-label="${lab}">`+P[k].map(o=>`<button type="button" class="opt" role="radio" aria-checked="${o.id===cur}" data-k="${k}" data-id="${o.id}">${swatch(k,o)}<div><b>${o.n}</b><span>${o.d}</span></div></button>`).join('')+'</div></div>'}
 else h+=colorCtl(k,lab,pal)}
 $('stepBody').innerHTML=h;tick();
-$('prevBtn').style.visibility=step?'visible':'hidden';
+$('prevBtn').style.display=step?'':'none';
 $('nextBtn').textContent=step<4?'Suivant : '+STEPS[step+1].n:'Envoyer ma maquette';
 if(S.k==='gravure')counts()}
 function counts(){for(const id of ['g1','g2']){const e=$(id);if(e)$(id+'c').textContent=e.value.length+' / 20'}}
-function goStep(i,assemble){step=i;const nv=STEPS[i].k==='gravure'?'dos':'face';const flip=nv!==view;view=nv;save();renderPanel();drawStage(flip?(view==='dos'?'gravure':'cadran'):null,assemble)}
+const MOB=matchMedia('(max-width:860px)');
+function toTabs(){if(!MOB.matches)return;const t=$('tabs'),st=document.querySelector('.stage');const y=t.getBoundingClientRect().top+scrollY-st.offsetHeight-70;if(Math.abs(scrollY-y)>40)scrollTo({top:y,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+function goStep(i,assemble){step=i;const nv=STEPS[i].k==='gravure'?'dos':'face';const flip=nv!==view;view=nv;save();renderPanel();drawStage(flip?(view==='dos'?'gravure':'cadran'):null,assemble);toTabs()}
 const PART={forme:'boitier',boitierC:'boitier',lunette:'boitier',insertC:'boitier',cadranC:'cadran',index:'cadran',compl:'cadran',aiguillesC:'aiguilles',secC:'aiguilles',braceletC:'bracelet',surpC:'bracelet'};
 const partOf=k=>PART[k]||k;
 function faceFor(k){if(view==='dos'&&!['boitier','bracelet','gravure'].includes(k))view='face'}
@@ -762,13 +818,18 @@ $('collList').querySelectorAll('[data-c]').forEach(el=>paint(el,PRESETS[+el.data
 $('collList').addEventListener('click',e=>{const b=e.target.closest('[data-use]');if(b)usePreset(+b.dataset.use)});
 
 const VIEWS=['accueil','maison','collections','configurateur','devis','contact'];
-function route(){let v=location.hash.slice(1);if(!VIEWS.includes(v))v='accueil';
+function route(){let v=location.hash.slice(1);if(!VIEWS.includes(v))v='accueil';menu(false);
 for(const x of VIEWS)$('v-'+x).hidden=x!==v;
 for(const a of document.querySelectorAll('#nav a'))a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+(v==='devis'?'configurateur':v));
 if(v==='configurateur'){view=STEPS[step].k==='gravure'?'dos':'face';renderPanel();drawStage(null,firstConf);firstConf=false}
 if(v==='devis')renderDevis();
-if(v==='accueil')paint($('heroWatch'),PRESETS[0].c,{par:'xMidYMid slice',vb:'20 0 360 600',assemble:true});
+if(v==='accueil')paint($('heroWatch'),PRESETS[0].c,heroOpt());
 window.scrollTo(0,0)}
+function heroOpt(){return matchMedia('(max-width:600px)').matches?{vb:'30 90 340 420',assemble:true}:{par:'xMidYMid slice',vb:'20 0 360 600',assemble:true}}
+function menu(o){const t=document.querySelector('.top');t.classList.toggle('open',o);$('menuBtn').setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':''}
+$('menuBtn').addEventListener('click',()=>menu(!document.querySelector('.top').classList.contains('open')));
+addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
+$('nav').addEventListener('click',e=>{if(e.target.closest('a'))menu(false)});
 
 function start(d){load(d);renderStatic();route();addEventListener('hashchange',route);setInterval(tick,1000)}
 window.claude?.hot?.snapshot?.(()=>({cfg,step}));
